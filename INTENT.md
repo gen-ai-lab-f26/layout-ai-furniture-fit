@@ -1,50 +1,13 @@
-# INTENT.md: one-page product brief
+# Layout.ai Furniture Fit
 
-Keep it to one page. Write it first, then update it when testing changes your mind.
+## User and workflow
+A renter deciding which furniture they already own will fit in one real room. Today they measure and sketch possible placements or ask a chatbot. The renter enters dimensions, the doorway and furniture sizes. AI translates their request into editable preferences. After the renter confirms them, the existing Layout.ai planner returns up to three arrangements with overlap and doorway clearance checks, or lets them revise the furniture list and retry.
 
-**Product:** [Name] · **Team:** [Names] · **Product Page:** [Link]
+## Claim and evaluation
+Test whether renters reach a usable arrangement faster and with fewer clearance violations than with plain AI chat given the same inputs. Run five structured checks, including an overcrowded room. Observe two or three outside testers without coaching, then fix and retest a failure they find. The riskiest assumption is that renters can enter accurate dimensions and find the top layout practical in a tight room.
 
-## 1. Who is it for?
+## Human review, cost and first users
+Show the assumed dimensions and clearance checks. The renter confirms measurements before generation and inspects the layout before acting. Measure average model cost over ten runs. Recruit initial testers through student and renter contacts and reach the first 50 through campus housing and renter groups.
 
-*A real person or group you can put the prototype in front of before December 8. Not "students" or "busy professionals."*
-
-- **The person:**
-- **How you'll reach them to test:**
-
-## 2. Their workflow today, and with your product
-
-- **Today (before):**
-- **With your product (after):**
-
-## 3. Your core claim
-
-*One sentence a tester could prove wrong.*
-
-## 4. Why not just use a plain AI chat?
-
-*What your product does that pasting the problem into ChatGPT, Claude or Gemini does not.*
-
-## 5. Where a person checks the AI
-
-*The step where a person reviews or approves before anything is sent, spent, saved or published.*
-
-## 6. What one run costs
-
-*Run it ten times and divide. In your cube, compare the "On me" credit before and after.*
-
-- **Cost per run:** `$`
-- **How you measured it:**
-
-## 7. Your first 50 users
-
-*Where they are, and how you'd reach them.*
-
-## 8. Not building (yet)
-
--
--
--
-
-## 9. Riskiest assumption
-
-*The one thing that sinks the product if it's wrong. Test it first.*
+## Lab scope
+Reuse the existing placement engine. Build and evaluate the one-room input, review and results workflow for the lab, using renter-confirmed measurements and doorway positions.
