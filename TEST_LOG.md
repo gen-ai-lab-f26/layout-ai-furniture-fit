@@ -1,41 +1,30 @@
-# TEST_LOG.md: baseline, checks, testers, fixes
+# Function 2 Evaluation Log
 
-Log as you go. A check you ran beats a check you planned. Never invent a result, a tester or a quote, and label anything simulated or synthetic.
+Status: planned. No results, tester observations, or fixes have been recorded.
 
-## 1. Baseline
+## Baselines
 
-*The easy option your product has to beat: doing it by hand, or pasting it into a plain AI chat.*
+| Baseline | Protocol | Record |
+| --- | --- | --- |
+| Plain AI chat · course baseline | In a fresh chat, give the model the same measured plan, furniture sizes and orientations, required and optional pieces, and priorities. Ask for up to three arrangements with enough placement and orientation detail to check them. Allow clarifications under the same timing rules as the prototype. | Model and version, prompt, time from inputs to first usable arrangement, geometry violations, and whether the output was checkable. Record no usable result if geometric details are insufficient or none pass. |
+| Current Function 2 planner · engineering baseline | Freeze the current planner and revised version before scoring. Use the same internal plan, furniture, priorities, candidate or evaluation budget, and seed if applicable. Run both on a measured studio and a separate measured bedroom. Keep the bedroom out of tuning. | Versions, fixture IDs, budget, feasible counts, top option's entry and furniture access, runtime, and renter preference with versions hidden where practical. |
 
-- **Baseline we used:**
-- **Model or tool:**
+Use the same geometry criteria for every sufficiently specified result. A usable arrangement fits all required pieces within the room without collisions or blocked door swings or required routes. Log comfort and convenience separately. Use the same timing cap for both user workflows, recording a timeout if neither produces a usable result before the cap. Label synthetic variants and keep identifying room or tester details out of the public log.
 
-## 2. Checks (at least five, one meant to break it)
+## Five planned checks
 
-| # | Check | Input | Baseline result | Our result | Notes |
-| --- | --- | --- | --- | --- | --- |
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | Meant to break it: | | | | |
+| # | Case | Input and success criteria | Status |
+| --- | --- | --- | --- |
+| 1 | Measured studio fit | Use a real measured studio with known obstacles and a short furniture list. Confirm that every displayed option fits the required pieces and clears the door swing and required routes. Compare time and violations against plain chat. | Planned |
+| 2 | Held-out measured bedroom | Use a separate bedroom excluded from tuning. Confirm the bed's headboard orientation and usable access to the desk. At equal search budget, compare whether the revised top option preserves access and which option a reviewer prefers. | Planned |
+| 3 | Tight entry and wardrobe access | Use a labeled variant with a wardrobe near the entry. Reject blocked door swings or required paths. Where two layouts pass, prefer the one with better entry and wardrobe access and state the tradeoff in the viewer. Compare current and revised rankings. | Planned |
+| 4 | Required vs. optional furniture | Use a labeled constrained case where a required bed fits but an optional desk would block a required route if included. Confirm the bed stays, the route remains usable, and the viewer explicitly reports the omitted desk. | Planned |
+| 5 | Adversarial overcrowding | Use a labeled measured-room variant whose required pieces cannot all fit, such as two beds with a combined footprint larger than the room. Confirm that the product returns no feasible option, retains the required status of all pieces, and explains what the renter could change. | Planned |
 
-## 3. Outside testers (2–3, no coaching)
+## Outside testers
 
-*People outside your team. Hand it over, stay quiet, and write down what happens.*
+Recruit two or three people outside the project. Give each a prepared real room case and the same task, then let them use the viewer without coaching. Observe whether they can confirm the inputs, choose a layout or explain why none works, and identify a tradeoff. Record tester role or alias, date, task, time, outcome, and where they got stuck.
 
-| Tester (role, not name) | Date | What they tried | Where they got stuck | What we changed |
-| --- | --- | --- | --- | --- |
-| | | | | |
-| | | | | |
-| | | | | |
+## Failure and retest
 
-## 4. One real failure, and the fix
-
-- **What broke:**
-- **How we found it:**
-- **What we changed:**
-- **How we checked the fix:**
-
-## 5. Known limits
-
-*What it still can't do, or does badly. Say it before someone else finds it.*
+After testing, record one observed failure, which input and workflow exposed it, what changed, and the result of rerunning the case. Record any limits that remain.
