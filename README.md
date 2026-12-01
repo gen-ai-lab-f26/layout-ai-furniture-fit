@@ -1,6 +1,6 @@
 # Layout.ai Furniture Fit
 
-A solo final project for NYU Stern's Generative AI in Business Lab (TECH-UB 41, Fall 2026). It helps a renter decide how to arrange furniture they already own in one measured room.
+It helps a renter decide how to arrange furniture they already own in one measured room.
 
 - **Project owner:** Edison Jiang ([edisonjiang512](https://github.com/edisonjiang512))
 - **Product Page:** [Layout.ai Furniture Fit](https://gen-ai-lab-f26.github.io/layout-ai-furniture-fit/)
