@@ -1,16 +1,20 @@
 # Layout.ai Furniture Fit
 
-It helps a renter decide how to arrange furniture they already own in one measured room.
+It helps a renter decide where to put existing furniture and which new pieces fit in a measured room.
 
 - **Project owner:** Edison Jiang ([edisonjiang512](https://github.com/edisonjiang512))
 - **Product Page:** [Layout.ai Furniture Fit](https://gen-ai-lab-f26.github.io/layout-ai-furniture-fit/)
-- **Status:** Prototype in development. Run instructions and a demo link will be added when available.
+- **Status:** Prototype in development. The [Ellery bedroom replay](https://gen-ai-lab-f26.github.io/layout-ai-furniture-fit/ellery-demo.html) shows saved layouts and recorded checks.
 
 ## Prototype scope
 
 Start with a prepared, measured room that includes its boundary, doors and swings, and known windows and fixed obstacles. The renter confirms the plan, marks furniture as required or optional, and chooses their priorities.
 
-The placement engine checks each candidate for collisions, boundary crossings, blocked door swings or required paths, and missing required pieces. The lab focuses on one ranking improvement: favor layouts whose entry route and furniture remain usable. A simple viewer shows up to three distinct feasible layouts, highlights tradeoffs, and identifies any optional pieces left out. If no arrangement passes, it explains the constraint and lets the renter revise the furniture list.
+Function 2 models the room and fixed-size furniture as polygons in millimeters. It searches a finite grid of positions and rotations, including wall-aligned candidates, using a bounded coarse-to-fine search. Missing scale or required geometry prevents a fit claim. The search can miss feasible arrangements.
+
+The geometry checker rejects boundary violations, overlaps, and blocked entry or access zones. A widest-path check uses conservative and optimistic bounds to classify required routes as confirmed, blocked, or unresolved. The project test policy uses 800 mm minimum and 900 mm preferred. The finer route fallback is experimental and outside the current execution path.
+
+Among candidates that pass hard checks, the ranker scores comfort and spare width on the tightest required route. It groups candidates by the main piece’s wall, facing, and position and shows the best-scoring option per family, up to three. The local engine runs deterministically without a model call. DeepSeek is a separate experiment.
 
 The prototype covers placement, ranking, and results review for one room. Raw floor-plan upload and extraction belong to Function 1.
 
