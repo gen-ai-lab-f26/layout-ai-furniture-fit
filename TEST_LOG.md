@@ -1,6 +1,12 @@
 # Function 2 Evaluation Log
 
-Status: planned. No results, tester observations, or fixes have been recorded.
+Status: engineering baseline verified. Course evaluation is planned.
+
+## Engineering verification · Dec 3, 2026
+
+- The frozen Function 2 baseline matched all 23 manifest checksums. The CLI example ran, all 19 regression tests passed, and the TypeScript check passed.
+- An isolated desk-access geometry experiment passed two synthetic tests and type-checking. The experimental ranking tie-break remains outside the planner.
+- The five course checks, plain-chat comparison, and outside renter tests are pending.
 
 ## Baselines
 
