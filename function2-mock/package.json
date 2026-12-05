@@ -1,0 +1,8 @@
+{
+  "name": "layout-ai-function2-offline-mock",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22.18"},
+  "scripts": {"demo": "node demo.ts", "test": "node --test mock.test.ts"},
+  "dependencies": {"zod": "4.6.7"}
+}
