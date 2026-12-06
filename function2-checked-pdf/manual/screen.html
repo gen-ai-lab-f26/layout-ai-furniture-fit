@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manual Function 2 · Layout.ai</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#18283c;background:#eef3f6}
+body{margin:0} main{max-width:940px;margin:auto;padding:42px 24px}
+header{margin-bottom:25px} header a{color:#275e67} h1{letter-spacing:-.04em;font-size:2.55rem;margin:7px 0 0} p{margin:.6rem 0}
+form,section{background:#fff;border:1px solid #cdd9df;border-radius:12px;padding:22px;margin:16px 0}
+.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.slot{display:grid;gap:9px;border:1px solid #dbe4e9;padding:14px;border-radius:7px;font-weight:650}
+input[type=file]{width:100%;font:inherit;font-size:.86rem} small{display:block;color:#465b6b;font-weight:400}
+.options{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:18px 0} .check{display:block;margin-top:14px}
+button,a.download{border:1px solid #235b62;border-radius:7px;background:#fff;color:#214f56;font:inherit;padding:7px 14px;cursor:pointer}
+button.primary{background:#215c63;color:white} button:disabled{opacity:.6;cursor:progress}
+.actions{display:flex;gap:12px;flex-wrap:wrap}.run-state{font-weight:650;color:#235b62}
+h2{font-size:1.25rem;margin:0 0 6px} iframe{display:block;width:100%;min-height:550px;border:1px solid #d5e0e5;margin:14px 0}
+code{overflow-wrap:anywhere}.error{color:#a62424}.diagnostic{margin:6px 0} [hidden]{display:none!important}
+</style>
+<script type="module" src="/function2/manual.js"></script>
+</head>
+<body>
+<main data-live="false">
+<header><a href="/">Layout.ai</a><h1>Manual Function 2</h1><p>Developer test. Upload two views of the same plan and its authoritative geometry.</p></header>
+<form id="run-form">
+<div class="files">
+<label class="slot">Original floor plan <small>PNG, JPEG or one-page PDF · up to 8 MiB</small><input id="original" type="file" accept="image/png,image/jpeg,application/pdf,.pdf" required></label>
+<label class="slot">Modified or dimensioned plan <small>PNG, JPEG or one-page PDF · up to 8 MiB</small><input id="dimensioned" type="file" accept="image/png,image/jpeg,application/pdf,.pdf" required></label>
+<label class="slot">Dimension and geometry JSON <small>3_plan_brief.json · version 1 · up to 512 KB</small><input id="brief" type="file" accept=".json,application/json" required></label>
+</div>
+<p><small>PDF pages are rendered locally. The two images are visual references. The JSON supplies geometry in millimetres from the outer top-left corner.</small></p>
+<label class="check"><input type="checkbox" id="same-frame" required> I confirm the images depict the same plan as the geometry JSON in the stated coordinate frame.</label>
+<div class="options">
+<label id="mode-control" hidden>Transport <select id="mode"><option value="mock">Local mock</option><option value="live">Authorized DeepSeek trial</option></select></label>
+<label id="scenario-control">Mock scenario <select id="scenario"><option value="success">Delayed response</option><option value="malformed">Malformed proposal</option><option value="failure">Provider failure</option><option value="timeout">Provider timeout</option><option value="zero">Zero proposals</option></select></label>
+</div>
+<label class="check" id="live-control" hidden><input type="checkbox" id="authorize-live"> Authorize one paid DeepSeek request with these files.</label>
+<div class="actions"><button type="submit" id="run" class="primary">Run</button><button type="button" id="sample">Living-room sample (PNG)</button><button type="button" id="sample-bedroom">Living + bedroom sample (PDF)</button></div>
+</form>
+<section aria-labelledby="result-title"><h2 id="result-title">Results</h2>
+<p id="status" class="run-state" role="status" aria-live="polite">Ready for local testing.</p>
+<ul id="findings" hidden></ul>
+<details id="identity" hidden><summary>File identity</summary><div id="hashes"></div></details>
+<div id="pdf" hidden><iframe title="Accepted layouts PDF"></iframe><a class="download" download="layout-ai-function2.pdf">Download PDF</a></div>
+</section>
+</main>
+</body>
+</html>
