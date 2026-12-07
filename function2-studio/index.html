@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Layout.ai Function 2 Studio</title>
+</head>
+<body>
+  <div class="pk-app">
+    <header class="pk-header"><span class="pk-brand">Layout.ai Function 2 Studio</span></header>
+    <main class="pk-main">
+      <form id="intake">
+        <h1>Open a plan</h1>
+        <p id="mode"></p>
+        <label>Original plan (PNG, JPEG or PDF) <input name="original" type="file" accept=".png,.jpg,.jpeg,.pdf" required></label>
+        <label>Dimensioned plan (PNG, JPEG or PDF) <input name="dimensioned" type="file" accept=".png,.jpg,.jpeg,.pdf" required></label>
+        <label>Geometry JSON <input name="brief" type="file" accept=".json" required></label>
+        <label><input name="sameFrame" type="checkbox" required> Both plans and the geometry use the same measured frame</label>
+        <button class="pk-button" type="submit">Prepare plan</button>
+        <button class="pk-button" id="fictional" type="button">Load synthetic sample</button>
+        <label>Reopen a saved project <input id="archive" type="file" accept=".json"></label>
+      </form>
+      <p id="status" role="status"></p>
+      <section id="workspace" aria-label="Plan workspace"></section>
+    </main>
+  </div>
+  <script type="module" src="/ui/main.ts"></script>
+</body>
+</html>
