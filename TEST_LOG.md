@@ -42,3 +42,20 @@ The [Ellery bedroom replay](https://gen-ai-lab-f26.github.io/layout-ai-furniture
 ### Function 2 Studio offline engineering check (Dec 6, 2026)
 
 A clean export of the review branch installed from the lockfile and passed all nine automated workspace tests. These cover the injected provider response, route finding, checked edits, invalid moves, and reopening a saved project. In the browser, the synthetic sample filled all three inputs and submitted through the upload form. The unverified results showed an entry-blocking proposal with no 800 mm route. The checked results listed only the passing layout and exposed its PDF download. The run made zero live provider calls. This was an engineering check using a synthetic plan.
+
+
+## Dec 7, 2026 · Synthetic comparison and structured checks
+
+**Case and method.** Used the class studio at c3f86f4 and its fictional living room and hall. The studio used injected candidates with zero provider calls. In a fresh Gemini chat (Auto, exact model unspecified), I described the same room and opening dimensions, access targets, 800 mm route, required 1500 × 900 mm loveseat, and optional 1400 × 400 mm console. The chat received a text summary and an inward-opening door description. The synthetic JSON supplies the opening but no swing arc. This is a useful pilot with a geometry-input difference, rather than a matched measured-apartment run. I did not record reliable comparable timings.
+
+**Plain-chat result.** Gemini proposed three arrangements with complete coordinates and orientations. All three passed the checker’s footprint geometry stage. As rectangles, all three were withheld from checked results because the living-room profile requires wall anchors. I converted the rectangles to equivalent wall anchors without moving or rotating any piece, then reran the check. All three passed the supported checks. The studio mock supplied two candidates, one accepted and one rejected at the entry. The studio enforced checks before export. This run does not establish that its layouts were better or faster than plain chat.
+
+| Synthetic check | Observed result |
+| --- | --- |
+| Basic fit | Accepted one layout with the required loveseat and optional console. The browser showed the passing option and its checked PDF. |
+| Room boundary | A console crossing the usable room boundary was rejected with outside_usable_floor. |
+| Tight entry | The entry-side sofa was rejected because its placement exceeded a free wall span. In the browser run it also lacked an 800 mm route to both modeled access targets. |
+| Optional furniture | A candidate with the loveseat and no console was accepted. This checks that the console can be absent. It leaves omission messaging and the planned bed/desk case open. |
+| Adversarial extra sofa | A candidate with two overlapping sofas was rejected at the class catalog’s one-sofa count limit. The rejection does not isolate the overlap rule or prove that every possible placement fails. |
+
+**What remains open.** The measured studio and held-out bedroom checks, equal-budget ranking comparison, and original furniture-specific variants are still pending. No uncoached outside tester notes or product failure with a documented code fix and retest were available for this entry. The wall-anchor rerun documents a format limitation and a normalization check, not a software fix.
