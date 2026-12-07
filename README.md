@@ -6,7 +6,7 @@ It helps a renter decide where to put existing furniture and which new pieces fi
 - **Product Page:** [Layout.ai Furniture Fit](https://gen-ai-lab-f26.github.io/layout-ai-furniture-fit/)
 - **Status:** Prototype in development. The [Ellery bedroom replay](https://gen-ai-lab-f26.github.io/layout-ai-furniture-fit/ellery-demo.html) shows saved layouts and recorded checks.
 
-## Run Function 2 (5324) for grading
+## Run Function 2 (5324) fully functional version (needs 3 input files that function would provide; for now test files are provided. the function 2 run is through real API keys, just the input files are prepared)
 
 [Download the verified 5324 ZIP](https://raw.githubusercontent.com/gen-ai-lab-f26/layout-ai-furniture-fit/main/function2-5324.zip), extract it, and open Terminal in the extracted `function2-5324` folder. Use Node.js 22.18 or later and npm.
 
