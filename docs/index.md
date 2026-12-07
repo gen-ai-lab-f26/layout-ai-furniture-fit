@@ -1,82 +1,14 @@
-# [Product name]
+# Layout.ai Furniture Fit
 
-<!-- This file is your Product Page. Replace everything in [brackets] with your own words.
-     Your page updates about a minute after you commit. Never put an API key here: this page is public. -->
+Layout.ai helps renters decide where their existing furniture goes and what to buy before ordering or moving heavy pieces. It uses a measured plan to check whether proposed layouts fit and keep the entry clear.
 
-[One sentence: who it's for, and the job it does for them.]
+## Try it
 
-[See it work](#see-it-work) · [Try it](https://example.com) · [Code](https://github.com/gen-ai-lab-f26/your-repo)
+- [View the saved Ellery bedroom replay](ellery-demo.html).
+- [Run Function 2 Studio locally](https://github.com/gen-ai-lab-f26/layout-ai-furniture-fit/tree/main/function2-studio). The bundled sample fills the original plan, dimensioned plan, and geometry JSON inputs. Choose **Prepare plan**, authorize test generation, and open **Checked options**. You can edit the passing layout, save it, or export a PDF.
 
-## Who it's for
+## What we verified
 
-**The person:** [A real person or group you can test with before December 8.]
+In the synthetic walkthrough, the checker excluded a proposal that blocked the entry and retained an option with an 800 mm route. The local studio defaults to a keyless mock. Optional DeepSeek mode requires a local server-side key and explicit approval. Approximate geometry stays unverified, and renters should confirm measurements and clearance before buying.
 
-**Today:** [How they do this job now, and what is slow, manual or broken about it.]
-
-**With [product name]:** [What changes for them in one sitting.]
-
-## See it work
-
-![Replace demo.png with a screenshot or GIF of your product running on a real case](demo.png)
-
-[Watch our 90-second demo video](https://example.com) (add the link before December 8)
-
-## How it works
-
-1. [What goes in]
-2. [What the AI does]
-3. [What code checks, where a model on its own would slip]
-4. [Where a person reviews or approves]
-5. [What comes out]
-
-## Evidence
-
-Baseline: [doing it by hand, or a plain AI chat]. The full log is in [TEST_LOG.md](https://github.com/gen-ai-lab-f26/your-repo/blob/main/TEST_LOG.md).
-
-| Check | Baseline | [Product name] |
-| --- | --- | --- |
-| [Check 1] | [Pass or fail] | [Pass or fail] |
-| [Check 2] | [Pass or fail] | [Pass or fail] |
-| [Check 3] | [Pass or fail] | [Pass or fail] |
-| [Check 4] | [Pass or fail] | [Pass or fail] |
-| [Check 5, meant to break it] | [Pass or fail] | [Pass or fail] |
-
-### Outside testers
-
-[What two or three people outside your team did when you handed it over without coaching, and where they got stuck.]
-
-### What broke, and what we changed
-
-[One real failure, how you found it, and the fix.]
-
-## What it costs
-
-**Per run:** [$0.00], measured by [how you measured it].
-
-**At 50 users:** [Your estimate for a week of real use.]
-
-## Our call
-
-**[Ready for real users / Needs another round / Stop here]**
-
-[Two or three sentences on why, pointing to your evidence.]
-
-## Build log
-
-### Ideation & build studio · November 24
-
-[Your initial idea, repo setup, what you started building, and what you learned in class.]
-
-### Build studio · December 1
-
-[What changed, and what your outside testers found.]
-
-### Final demo · December 8
-
-[What shipped, and what you would do next.]
-
-## Who did what
-
-[Name: what they owned. One line each.]
-
-Models and tools used: [List them.]
+[Project repository](https://github.com/gen-ai-lab-f26/layout-ai-furniture-fit) · [Evaluation log](https://github.com/gen-ai-lab-f26/layout-ai-furniture-fit/blob/main/TEST_LOG.md)
