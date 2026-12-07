@@ -35,12 +35,22 @@ The prototype covers placement, ranking, and results review for one room. Raw fl
 
 Compare the complete workflow with plain AI chat. Separately, compare the revised ranking with the current planner at the same search budget. The [test log](TEST_LOG.md) records the synthetic comparison and the course evaluation protocol.
 
-## Project files
+## Repository guide
 
-| File | Purpose |
+| Item | What it contains |
 | --- | --- |
-| [INTENT.md](INTENT.md) | Product brief and evaluation claim |
-| [TEST_LOG.md](TEST_LOG.md) | Baselines, checks, tester observations, and fixes |
-| [docs/index.md](docs/index.md) | Public Product Page source |
-| [AGENTS.md](AGENTS.md) | Instructions for coding agents working in this repo |
-| [.env.example](.env.example) | Environment variable names. Keep real keys in a local .env file. |
+| [function2-5324.zip](function2-5324.zip) | Current runnable Function 2 release for grading. Download and extract it for prepared-plan intake, walking paths, layout editing, and saved projects. |
+| [function2-studio/](function2-studio/) | Earlier runnable Studio with the synthetic checker walkthrough and PDF export. |
+| [INTENT.md](INTENT.md) | Product brief covering the target renter, workflow, and evaluation hypothesis. |
+| [TEST_LOG.md](TEST_LOG.md) | Evaluation methods, observed results, and checks still outstanding. |
+| [docs/index.md](docs/index.md) | Source for the public Product Page and grading instructions. |
+| [docs/ellery-demo.html](docs/ellery-demo.html) | Saved Ellery bedroom walkthrough using recorded layouts. |
+| [docs/_config.yml](docs/_config.yml) and [docs/_layouts/default.html](docs/_layouts/default.html) | GitHub Pages settings and the site layout. |
+| [AGENTS.md](AGENTS.md) | Repository conventions for coding assistants. |
+| [.env.example](.env.example) | Example environment configuration from the class template. For 5324 key setup, use the README inside the archive. |
+| [.gitignore](.gitignore) | Excludes local dependencies, build outputs, and secrets from Git. |
+
+### Earlier branches
+
+- [function2-checked-pdf](https://github.com/gen-ai-lab-f26/layout-ai-furniture-fit/tree/function2-checked-pdf) preserves the earlier checked-PDF prototype.
+- [function2-offline-mock](https://github.com/gen-ai-lab-f26/layout-ai-furniture-fit/tree/function2-offline-mock) preserves the earlier offline mock under [PR #1](https://github.com/gen-ai-lab-f26/layout-ai-furniture-fit/pull/1).
