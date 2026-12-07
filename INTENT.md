@@ -1,19 +1,19 @@
 # Layout.ai Furniture Fit
 
-## User and workflow
+## First user and workflow
 
-The first user is a friend who recently moved into a one-bedroom apartment and wants to arrange existing furniture and decide what to buy. Today they buy and try pieces in the room, then return what does not fit. Use the building plan, verify it against apartment measurements, and prepare it in Layout.ai’s internal format. The renter confirms the room geometry and doorway swing, supplies furniture dimensions and orientations, marks required and optional pieces, and chooses priorities.
+My first user is a friend who recently moved into a one-bedroom apartment. They want to arrange furniture they already own and decide what else to buy. Today they try pieces in the apartment and return what does not fit. With Function 2, they can confirm measurements, compare placements, and inspect clearances before moving or ordering furniture.
 
-## Lab scope and claim
+## What the 5324 release does
 
-Build a simple results viewer and improve one aspect of Function 2 ranking: prefer feasible arrangements that preserve entry circulation and usable access to furniture. Check collisions, boundaries, door swings, required routes, and required pieces before ranking. Show up to three meaningfully distinct options with a plan view, key scores, tradeoffs, and any optional omissions. If the bounded search finds no qualifying option, report that outcome and flag unresolved geometry or routes where relevant. Function 1 owns raw plan upload and extraction. Prior code or data reuse is subject to course guidance.
+The [5324 release](function2-5324.zip) uses three prepared inputs: the original plan, a matching dimensioned view, and geometry JSON in the same millimeter frame. The renter confirms the source measurements and geometry. Extracting a measured plan from a raw image belongs to Function 1 and is outside this release.
 
-The hypothesis is that renters reach a usable layout faster and with fewer clearance violations than with plain AI chat. Separately, test whether the revised planner improves the top recommendation over the current planner at the same search budget. The riskiest assumption is that the ranking improvement transfers to a measured room held out from tuning.
+In live mode, one authorized DeepSeek request proposes layouts using the class sample prompt and furniture catalog. An independent geometry checker evaluates supported placements, including boundaries, overlap, and access. The workspace shows walking routes where the supplied evidence supports an 800 mm check. It labels missing or approximate evidence as unverified. The renter can compare room options, edit the working arrangement, save and reopen a project, and export a PDF of the checked source proposals. The saved project preserves edits.
 
-The checker applies the project’s 800 mm minimum and 900 mm preferred route widths. The current ranker scores comfort and spare route width after hard checks, then keeps the best candidate in each main-piece wall, facing, and position family.
+## Claim and human review
 
-## Human review, cost and first users
+My hypothesis is that a renter can get to a usable arrangement with fewer clearance violations than with plain AI chat. The studio provides a consistent geometry check and rechecks the working layout after edits. The renter reviews the supplied geometry, authorizes each live request, and verifies on-site clearance before buying. The [test log](TEST_LOG.md) records a synthetic pilot with the earlier Studio. It does not establish a performance advantage on measured apartments.
 
-The renter confirms room geometry and priorities before generation and inspects placement and clearance before acting. The current planner runs locally and deterministically, with zero API cost. Measure end-to-end runtime. DeepSeek is a separate experiment. Whether the deterministic prototype alone meets the course’s AI requirement remains open. Recruit initial testers through student and renter contacts. Reach the first 50 through campus housing and renter groups.
+## Cost and first 50 users
 
-Observe two or three outside testers without coaching. Fix at least one failure they encounter and rerun the relevant check. See [TEST_LOG.md](TEST_LOG.md) for the planned protocol.
+The keyless synthetic install check costs $0 in provider fees. Live mode uses the grader’s or renter’s own server-side key and is billed for the authorized request. The class ZIP’s live cost per run is unmeasured. The plan is to record the provider’s token usage and actual charge for a representative measured packet. I would recruit the first renters through student housing and renter contacts, then use campus housing and renter groups to reach 50 people who can bring a measured plan.
