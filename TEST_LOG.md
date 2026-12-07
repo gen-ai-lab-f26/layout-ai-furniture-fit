@@ -38,3 +38,7 @@ After testing, record one observed failure, which input and workflow exposed it,
 ## Demo case
 
 The [Ellery bedroom replay](https://gen-ai-lab-f26.github.io/layout-ai-furniture-fit/ellery-demo.html) shows saved results from a previously used case. Use a separate measured room for held-out evaluation. DeepSeek is a separate experiment from this deterministic comparison.
+
+### Function 2 Studio offline engineering check (Dec 6, 2026)
+
+A clean export of the review branch installed from the lockfile and passed all nine automated workspace tests. These cover the injected provider response, route finding, checked edits, invalid moves, and reopening a saved project. In the browser, the synthetic sample filled all three inputs and submitted through the upload form. The unverified results showed an entry-blocking proposal with no 800 mm route. The checked results listed only the passing layout and exposed its PDF download. The run made zero live provider calls. This was an engineering check using a synthetic plan.

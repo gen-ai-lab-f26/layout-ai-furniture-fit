@@ -1,0 +1,13 @@
+#intake {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+  padding: 1.25rem;
+  border: 1px solid var(--pk-border);
+  border-radius: 0.75rem;
+  background: white;
+}
+#intake h1, #intake p { margin: 0; }
+#intake label:has(input[type=file]) { display: grid; gap: 0.25rem; }
+#status:empty { display: none; }
+#workspace { margin-top: 1.25rem; }
