@@ -35,7 +35,20 @@ The saved Ellery replay below is available for review. Ellery's legacy prepared 
 
 ## Run the standalone Ellery demo without a key
 
-[Download the Frozen Ellery Mock Demo](https://raw.githubusercontent.com/gen-ai-lab-f26/layout-ai-furniture-fit/main/NO%20KEY%20DEMO-ellery-demo.zip) and extract it. In Terminal, open the extracted `frozen-ellery-demo` directory and run `python3 -m http.server 5212 --bind 127.0.0.1`. Open [the local demo](http://127.0.0.1:5212/). Choose the included plan image from the `assets` folder, select **Explore rooms**, then choose a bedroom or living-room layout. Use **Select & edit**, **Save room**, and **Export project** to keep your work. The demo uses the bundled approximate Ellery model and makes no provider calls.
+1. [Download the Frozen Ellery Mock Demo](https://raw.githubusercontent.com/gen-ai-lab-f26/layout-ai-furniture-fit/main/NO%20KEY%20DEMO-ellery-demo.zip). Double-click the ZIP in Finder. The extracted `frozen-ellery-demo` folder contains `index.html` and an `assets` folder.
+2. Open **Terminal** with **⌘ Space**, type **Terminal**, and press Return.
+3. Type `cd` followed by a space. Drag the extracted **frozen-ellery-demo folder itself** from Finder into Terminal, then press Return.
+4. Run `ls index.html`. It should print `index.html`. With Python 3 installed, start the local server:
+
+   ```sh
+   python3 -m http.server 5212 --bind 127.0.0.1
+   ```
+
+5. Leave Terminal running and open [http://127.0.0.1:5212/](http://127.0.0.1:5212/) in a browser.
+6. Click **Choose a floor plan** and select `assets/ellery-source-context--w6MMufO.png` from the extracted folder. This loads the bundled model. Click **Explore rooms**, choose **Bedroom** or **Living / dining**, then select **Select & edit**. Use **Save room & return to overview** and **Export project** to keep the arrangement.
+7. Press **Ctrl+C** in Terminal when finished.
+
+This prepared walkthrough uses approximate geometry and makes no provider calls. No API key is required.
 
 For a quick browser-only view of three saved bedroom options, open the [Ellery replay](https://gen-ai-lab-f26.github.io/layout-ai-furniture-fit/ellery-demo.html).
 
