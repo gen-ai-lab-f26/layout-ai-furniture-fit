@@ -2,18 +2,32 @@
 
 Layout.ai helps renters decide where their existing furniture goes and what to buy before ordering or moving heavy pieces. It uses a measured plan to check whether proposed layouts fit and keep the entry clear.
 
-## Run Function 2 (5324) for grading
+## Run Function 2 (5324) with your own DeepSeek key
 
-[Download the verified 5324 ZIP](https://raw.githubusercontent.com/gen-ai-lab-f26/layout-ai-furniture-fit/main/function2-5324.zip), extract it, and open Terminal in the extracted `function2-5324` folder. Use Node.js 22.18 or later and npm.
+1. [Download the 5324 ZIP](https://raw.githubusercontent.com/gen-ai-lab-f26/layout-ai-furniture-fit/main/function2-5324.zip) and unzip it. Install Node.js 22.18 or later if needed.
+2. Open Terminal. Type `cd` followed by a space, drag the extracted `function2-5324` folder into Terminal, and press Return. Run `ls package.json` to confirm you are in the app folder, then run `npm ci --ignore-scripts`.
+3. On macOS with zsh, run the following line by itself. Enter your own DeepSeek API key at the hidden prompt and press Return.
 
-```sh
-npm ci --ignore-scripts
-npm start
-```
+   ```zsh
+   read -rs 'deepseek_key?DeepSeek API key: '
+   ```
 
-Open [the local app](http://127.0.0.1:5296/). For a keyless install check, choose **Load synthetic sample**, **Prepare plan**, and **Generate with test transport** after checking the authorization box.
+4. Start the live app.
 
-For a live DeepSeek run, follow the server-side key setup in the archive’s `function2-5324/README.md`. Upload the original plan, matching dimensioned view, and matching millimeter geometry JSON. Confirm the coordinate frame, prepare the plan, and authorize **Generate with DeepSeek**. Use a measured packet cleared for sharing with the provider. Live requests can incur charges.
+   ```zsh
+   printf '\n'
+   LAYOUTAI_CLASS_DEEPSEEK_LIVE=1 LAYOUTAI_CLASS_DEEPSEEK_KEY="$deepseek_key" npm start
+   ```
+
+5. Leave Terminal running and open [the local app](http://127.0.0.1:5296/). Look for **Live mode**. If port 5296 is busy, stop the other copy or add `LAYOUTAI_CLASS_PORT=5297` to the start command and open port 5297.
+6. Upload the original plan, matching dimensioned view, and matching millimeter geometry JSON. Confirm the shared coordinate frame and choose **Prepare plan**. Then authorize the request and select **Generate with DeepSeek**. The plan files are sent to DeepSeek and the request can incur a charge.
+7. Open a room, compare the proposals, and select a layout. Where supported, inspect the walking path and drag a piece to adjust the arrangement. **Save room** applies the layout. **Save project** downloads a project file you can reopen.
+
+### Choose a plan for grading
+
+The bundled synthetic plan is available through **Load synthetic sample**. With the live server running, **Generate with DeepSeek** sends this input to the provider using your key. The keyless install check uses the same input with **Generate with test transport** and makes no API calls.
+
+The saved Ellery replay below is available for review. Ellery's legacy prepared plan can be loaded for proposal review, but this release cannot verify the entry geometry or certify fit for that packet. For a checked demonstration, use the bundled synthetic plan or a separate measured packet with supported geometry.
 
 ## Other ways to try it
 
