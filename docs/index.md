@@ -2,6 +2,10 @@
 
 Layout.ai helps renters decide where their existing furniture goes and what to buy before ordering or moving heavy pieces. It uses a measured plan to check whether proposed layouts fit and keep the entry clear.
 
+![Function 2 furnished-plan overview with an 800 mm walking path](function2-synthetic-overview.png)
+
+*Function 2 development screenshot using a synthetic apartment and an injected response.*
+
 ## Run Function 2 (5326) with your own DeepSeek key
 
 1. [Download the 5326 grading archive](https://raw.githubusercontent.com/gen-ai-lab-f26/layout-ai-furniture-fit/main/RUN%20-%20function2-5324.zip) and unzip it. The download retains its original filename for existing submission links. The extracted folder is `function2-5326`. Install Node.js 22.18 or later if needed.
@@ -31,7 +35,7 @@ The saved Ellery replay below is available for review. Ellery's legacy prepared 
 
 ## Run the standalone Ellery demo without a key
 
-[Download the Frozen Ellery Mock Demo](https://raw.githubusercontent.com/gen-ai-lab-f26/layout-ai-furniture-fit/main/frozen-ellery-demo.zip) and extract it. In Terminal, open the extracted `frozen-ellery-demo` directory and run `python3 -m http.server 5212 --bind 127.0.0.1`. Open [the local demo](http://127.0.0.1:5212/). Choose the included plan image from the `assets` folder, select **Explore rooms**, then choose a bedroom or living-room layout. Use **Select & edit**, **Save room**, and **Export project** to keep your work. The demo uses the bundled approximate Ellery model and makes no provider calls.
+[Download the Frozen Ellery Mock Demo](https://raw.githubusercontent.com/gen-ai-lab-f26/layout-ai-furniture-fit/main/NO%20KEY%20DEMO-ellery-demo.zip) and extract it. In Terminal, open the extracted `frozen-ellery-demo` directory and run `python3 -m http.server 5212 --bind 127.0.0.1`. Open [the local demo](http://127.0.0.1:5212/). Choose the included plan image from the `assets` folder, select **Explore rooms**, then choose a bedroom or living-room layout. Use **Select & edit**, **Save room**, and **Export project** to keep your work. The demo uses the bundled approximate Ellery model and makes no provider calls.
 
 For a quick browser-only view of three saved bedroom options, open the [Ellery replay](https://gen-ai-lab-f26.github.io/layout-ai-furniture-fit/ellery-demo.html).
 
@@ -42,6 +46,6 @@ For a quick browser-only view of three saved bedroom options, open the [Ellery r
 
 ## What we verified
 
-In the synthetic walkthrough, the checker excluded a proposal that blocked the entry and retained an option with an 800 mm route. Approximate geometry stays unverified, and renters should confirm measurements and clearance before buying.
+In the 5326 synthetic walkthrough, the checker flagged the entry obstruction and showed an 800 mm walking route for the passing option. The test log records five checks on the earlier 5324 release, a matched manual comparison, and observations from two uncoached testers. Both the manual method and the app produced a passing option in that synthetic comparison. Approximate geometry stays unverified, and renters should confirm measurements and clearance before buying.
 
 [Project repository](https://github.com/gen-ai-lab-f26/layout-ai-furniture-fit) · [Evaluation log](https://github.com/gen-ai-lab-f26/layout-ai-furniture-fit/blob/main/TEST_LOG.md)
