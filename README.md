@@ -8,7 +8,7 @@ It helps a renter decide where to put existing furniture and which new pieces fi
 
 ## Run Function 2 (5326) for grading
 
-[Download the 5326 grading archive](https://raw.githubusercontent.com/gen-ai-lab-f26/layout-ai-furniture-fit/main/function2-5324.zip), extract it, and open Terminal in the extracted `function2-5326` folder. Use Node.js 22.18 or later and npm. The download retains its original filename so existing submission links still work. It extracts to `function2-5326`.
+[Download the 5326 grading archive](https://raw.githubusercontent.com/gen-ai-lab-f26/layout-ai-furniture-fit/main/RUN%20-%20function2-5324.zip), extract it, and open Terminal in the extracted `function2-5326` folder. Use Node.js 22.18 or later and npm. The download retains its original filename so existing submission links still work. It extracts to `function2-5326`.
 
 ```sh
 npm ci --ignore-scripts
@@ -18,6 +18,12 @@ npm start
 Open [the local app](http://127.0.0.1:5326/). For a keyless install check, choose **Load synthetic sample**, **Prepare plan**, and **Generate with test transport** after checking the authorization box.
 
 For a live DeepSeek run, follow the server-side key setup in the archive’s `function2-5326/README.md`. Upload the original plan, matching dimensioned view, and matching millimeter geometry JSON. Confirm the coordinate frame, prepare the plan, and authorize **Generate with DeepSeek**. Use a measured packet cleared for sharing with the provider. Live requests can incur charges.
+
+## Run the standalone Ellery demo without a key
+
+[Download the Frozen Ellery Mock Demo](https://raw.githubusercontent.com/gen-ai-lab-f26/layout-ai-furniture-fit/main/frozen-ellery-demo.zip) and extract it. In Terminal, open the extracted `frozen-ellery-demo` directory and run `python3 -m http.server 5212 --bind 127.0.0.1`. Open [the local demo](http://127.0.0.1:5212/). Choose the included plan image from the `assets` folder, select **Explore rooms**, then choose a bedroom or living-room layout. Use **Select & edit**, **Save room**, and **Export project** to keep your work. The demo uses the bundled approximate Ellery model and makes no provider calls.
+
+For a quick browser-only view of three saved bedroom options, open the [Ellery replay](https://gen-ai-lab-f26.github.io/layout-ai-furniture-fit/ellery-demo.html).
 
 ## Earlier deterministic prototype
 
@@ -39,7 +45,7 @@ Compare the complete workflow with plain AI chat. Separately, compare the revise
 
 | Item | What it contains |
 | --- | --- |
-| [function2-5324.zip](function2-5324.zip) | Current runnable Function 2 (5326) release for grading. The download filename preserves existing submission links. Download and extract it for prepared-plan intake, walking paths, layout editing, and saved projects. |
+| [RUN - function2-5324.zip](RUN%20-%20function2-5324.zip) | Current runnable Function 2 (5326) release for grading. The download filename preserves existing submission links. Download and extract it for prepared-plan intake, walking paths, layout editing, and saved projects. |
 | [function2-studio/](function2-studio/) | Earlier runnable Studio with the synthetic checker walkthrough and PDF export. |
 | [INTENT.md](INTENT.md) | Product brief covering the target renter, workflow, and evaluation hypothesis. |
 | [TEST_LOG.md](TEST_LOG.md) | Evaluation methods, observed results, and checks still outstanding. |
