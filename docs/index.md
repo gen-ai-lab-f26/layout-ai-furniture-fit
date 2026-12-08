@@ -2,10 +2,10 @@
 
 Layout.ai helps renters decide where their existing furniture goes and what to buy before ordering or moving heavy pieces. It uses a measured plan to check whether proposed layouts fit and keep the entry clear.
 
-## Run Function 2 (5324) with your own DeepSeek key
+## Run Function 2 (5326) with your own DeepSeek key
 
-1. [Download the 5324 ZIP](https://raw.githubusercontent.com/gen-ai-lab-f26/layout-ai-furniture-fit/main/function2-5324.zip) and unzip it. Install Node.js 22.18 or later if needed.
-2. Open Terminal. Type `cd` followed by a space, drag the extracted `function2-5324` folder into Terminal, and press Return. Run `ls package.json` to confirm you are in the app folder, then run `npm ci --ignore-scripts`.
+1. [Download the 5326 grading archive](https://raw.githubusercontent.com/gen-ai-lab-f26/layout-ai-furniture-fit/main/function2-5324.zip) and unzip it. The download retains its original filename for existing submission links. The extracted folder is `function2-5326`. Install Node.js 22.18 or later if needed.
+2. Open Terminal. Type `cd` followed by a space, drag the extracted `function2-5326` folder into Terminal, and press Return. Run `ls package.json` to confirm you are in the app folder, then run `npm ci --ignore-scripts`.
 3. On macOS with zsh, run the following line by itself. Enter your own DeepSeek API key at the hidden prompt and press Return.
 
    ```zsh
@@ -19,7 +19,7 @@ Layout.ai helps renters decide where their existing furniture goes and what to b
    LAYOUTAI_CLASS_DEEPSEEK_LIVE=1 LAYOUTAI_CLASS_DEEPSEEK_KEY="$deepseek_key" npm start
    ```
 
-5. Leave Terminal running and open [the local app](http://127.0.0.1:5296/). Look for **Live mode**. If port 5296 is busy, stop the other copy or add `LAYOUTAI_CLASS_PORT=5297` to the start command and open port 5297.
+5. Leave Terminal running and open [the local app](http://127.0.0.1:5326/). Look for **Live mode**. If port 5326 is busy, stop the other copy or add `LAYOUTAI_CLASS_PORT=5297` to the start command and open port 5297.
 6. Upload the original plan, matching dimensioned view, and matching millimeter geometry JSON. Confirm the shared coordinate frame and choose **Prepare plan**. Then authorize the request and select **Generate with DeepSeek**. The plan files are sent to DeepSeek and the request can incur a charge.
 7. Open a room, compare the proposals, and select a layout. Where supported, inspect the walking path and drag a piece to adjust the arrangement. **Save room** applies the layout. **Save project** downloads a project file you can reopen.
 
