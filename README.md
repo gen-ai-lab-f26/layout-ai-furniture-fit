@@ -19,6 +19,10 @@ Open [the local app](http://127.0.0.1:5326/). For a keyless install check, choos
 
 For a live DeepSeek run, follow the server-side key setup in the archive’s `function2-5326/README.md`. Upload the original plan, matching dimensioned view, and matching millimeter geometry JSON. Confirm the coordinate frame, prepare the plan, and authorize **Generate with DeepSeek**. Use a measured packet cleared for sharing with the provider. Live requests can incur charges.
 
+## Download the real input cases
+
+[Download all three Function 2 cases](https://raw.githubusercontent.com/gen-ai-lab-f26/layout-ai-furniture-fit/main/Function2-input-packets.zip). The ZIP includes separate folders and a file-by-file guide. **T28** and **Ellery** can be prepared in 5326 for live proposal review, with fit unverified. **ARO** is a reference set that still needs a matching geometry JSON. Keep each case's files together when uploading.
+
 ## Run the standalone Ellery demo without a key
 
 1. [Download the Frozen Ellery Mock Demo](https://raw.githubusercontent.com/gen-ai-lab-f26/layout-ai-furniture-fit/main/NO%20KEY%20DEMO-ellery-demo.zip). Double-click the ZIP in Finder. The extracted `frozen-ellery-demo` folder contains `index.html` and an `assets` folder.
