@@ -4,7 +4,7 @@ Layout.ai helps renters decide where their existing furniture goes and what to b
 
 ## Run Function 2 (5326) with your own DeepSeek key
 
-1. [Download the 5326 grading archive](https://raw.githubusercontent.com/gen-ai-lab-f26/layout-ai-furniture-fit/main/function2-5324.zip) and unzip it. The download retains its original filename for existing submission links. The extracted folder is `function2-5326`. Install Node.js 22.18 or later if needed.
+1. [Download the 5326 grading archive](https://raw.githubusercontent.com/gen-ai-lab-f26/layout-ai-furniture-fit/main/RUN%20-%20function2-5324.zip) and unzip it. The download retains its original filename for existing submission links. The extracted folder is `function2-5326`. Install Node.js 22.18 or later if needed.
 2. Open Terminal. Type `cd` followed by a space, drag the extracted `function2-5326` folder into Terminal, and press Return. Run `ls package.json` to confirm you are in the app folder, then run `npm ci --ignore-scripts`.
 3. On macOS with zsh, run the following line by itself. Enter your own DeepSeek API key at the hidden prompt and press Return.
 
@@ -28,6 +28,12 @@ Layout.ai helps renters decide where their existing furniture goes and what to b
 The bundled synthetic plan is available through **Load synthetic sample**. With the live server running, **Generate with DeepSeek** sends this input to the provider using your key. The keyless install check uses the same input with **Generate with test transport** and makes no API calls.
 
 The saved Ellery replay below is available for review. Ellery's legacy prepared plan can be loaded for proposal review, but this release cannot verify the entry geometry or certify fit for that packet. For a checked demonstration, use the bundled synthetic plan or a separate measured packet with supported geometry.
+
+## Run the standalone Ellery demo without a key
+
+[Download the Frozen Ellery Mock Demo](https://raw.githubusercontent.com/gen-ai-lab-f26/layout-ai-furniture-fit/main/frozen-ellery-demo.zip) and extract it. In Terminal, open the extracted `frozen-ellery-demo` directory and run `python3 -m http.server 5212 --bind 127.0.0.1`. Open [the local demo](http://127.0.0.1:5212/). Choose the included plan image from the `assets` folder, select **Explore rooms**, then choose a bedroom or living-room layout. Use **Select & edit**, **Save room**, and **Export project** to keep your work. The demo uses the bundled approximate Ellery model and makes no provider calls.
+
+For a quick browser-only view of three saved bedroom options, open the [Ellery replay](https://gen-ai-lab-f26.github.io/layout-ai-furniture-fit/ellery-demo.html).
 
 ## Other ways to try it
 
