@@ -6,18 +6,18 @@ It helps a renter decide where to put existing furniture and which new pieces fi
 - **Product Page:** [Layout.ai Furniture Fit](https://gen-ai-lab-f26.github.io/layout-ai-furniture-fit/)
 - **Status:** Prototype in development. The [Ellery bedroom replay](https://gen-ai-lab-f26.github.io/layout-ai-furniture-fit/ellery-demo.html) shows saved layouts and recorded checks.
 
-## Run Function 2 (5324) fully functional version (needs 3 input files that function would provide; for now test files are provided. the function 2 run is through real API keys, just the input files are prepared)
+## Run Function 2 (5326) for grading
 
-[Download the verified 5324 ZIP](https://raw.githubusercontent.com/gen-ai-lab-f26/layout-ai-furniture-fit/main/function2-5324.zip), extract it, and open Terminal in the extracted `function2-5324` folder. Use Node.js 22.18 or later and npm.
+[Download the 5326 grading archive](https://raw.githubusercontent.com/gen-ai-lab-f26/layout-ai-furniture-fit/main/function2-5324.zip), extract it, and open Terminal in the extracted `function2-5326` folder. Use Node.js 22.18 or later and npm. The download retains its original filename so existing submission links still work. It extracts to `function2-5326`.
 
 ```sh
 npm ci --ignore-scripts
 npm start
 ```
 
-Open [the local app](http://127.0.0.1:5296/). For a keyless install check, choose **Load synthetic sample**, **Prepare plan**, and **Generate with test transport** after checking the authorization box.
+Open [the local app](http://127.0.0.1:5326/). For a keyless install check, choose **Load synthetic sample**, **Prepare plan**, and **Generate with test transport** after checking the authorization box.
 
-For a live DeepSeek run, follow the server-side key setup in the archive’s `function2-5324/README.md`. Upload the original plan, matching dimensioned view, and matching millimeter geometry JSON. Confirm the coordinate frame, prepare the plan, and authorize **Generate with DeepSeek**. Use a measured packet cleared for sharing with the provider. Live requests can incur charges.
+For a live DeepSeek run, follow the server-side key setup in the archive’s `function2-5326/README.md`. Upload the original plan, matching dimensioned view, and matching millimeter geometry JSON. Confirm the coordinate frame, prepare the plan, and authorize **Generate with DeepSeek**. Use a measured packet cleared for sharing with the provider. Live requests can incur charges.
 
 ## Earlier deterministic prototype
 
@@ -39,7 +39,7 @@ Compare the complete workflow with plain AI chat. Separately, compare the revise
 
 | Item | What it contains |
 | --- | --- |
-| [function2-5324.zip](function2-5324.zip) | Current runnable Function 2 release for grading. Download and extract it for prepared-plan intake, walking paths, layout editing, and saved projects. |
+| [function2-5324.zip](function2-5324.zip) | Current runnable Function 2 (5326) release for grading. The download filename preserves existing submission links. Download and extract it for prepared-plan intake, walking paths, layout editing, and saved projects. |
 | [function2-studio/](function2-studio/) | Earlier runnable Studio with the synthetic checker walkthrough and PDF export. |
 | [INTENT.md](INTENT.md) | Product brief covering the target renter, workflow, and evaluation hypothesis. |
 | [TEST_LOG.md](TEST_LOG.md) | Evaluation methods, observed results, and checks still outstanding. |
