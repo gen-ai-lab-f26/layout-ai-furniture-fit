@@ -29,6 +29,8 @@ Layout.ai helps renters decide where their existing furniture goes and what to b
 
 ### Choose a plan for grading
 
+**Real input for proposal review.** [Download the three-file T28 input packet](https://raw.githubusercontent.com/gen-ai-lab-f26/layout-ai-furniture-fit/main/T28-inputs.zip) and extract it. Upload `1_original.png` as the original plan, `2_dimensioned.png` as the dimensioned view, and `3_geometry.json` as the geometry file. 5326 accepted the packet in local preparation and allows generation. Walking-path review is available. Fit remains unverified because one room type is outside the supported verification profiles. A live DeepSeek response for this packet was not tested as part of this upload.
+
 The bundled synthetic plan is available through **Load synthetic sample**. With the live server running, **Generate with DeepSeek** sends this input to the provider using your key. The keyless install check uses the same input with **Generate with test transport** and makes no API calls.
 
 The saved Ellery replay below is available for review. Ellery's legacy prepared plan can be loaded for proposal review, but this release cannot verify the entry geometry or certify fit for that packet. For a checked demonstration, use the bundled synthetic plan or a separate measured packet with supported geometry.
