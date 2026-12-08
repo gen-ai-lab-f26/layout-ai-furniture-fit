@@ -2,9 +2,9 @@
 
 Layout.ai helps renters decide where their existing furniture goes and what to buy before ordering or moving heavy pieces. It uses a measured plan to check whether proposed layouts fit and keep the entry clear.
 
-![Function 2 furnished-plan overview with an 800 mm walking path](function2-synthetic-overview.png)
+![Function 2 furnished-plan overview with two editable rooms and an unverified walking path](function2-synthetic-overview.png)
 
-*Function 2 development screenshot using a synthetic apartment and an injected response.*
+*Function 2 (5326) furnished-plan overview. The saved proposal has two editable rooms. Fit and walking paths are labeled unverified for this run.*
 
 ## Run Function 2 (5326) with your own DeepSeek key
 
@@ -42,7 +42,6 @@ For a quick browser-only view of three saved bedroom options, open the [Ellery r
 ## Other ways to try it
 
 - [View the saved Ellery bedroom replay](ellery-demo.html).
-- [Run the earlier Function 2 Studio locally](https://github.com/gen-ai-lab-f26/layout-ai-furniture-fit/tree/main/function2-studio).
 
 ## What we verified
 
