@@ -1,19 +1,33 @@
 # Layout.ai Furniture Fit
 
-## First user and workflow
+## Who it’s for
 
-My first user is a friend who recently moved into a one-bedroom apartment. They want to arrange furniture they already own and decide what else to buy. Today they try pieces in the apartment and return what does not fit. With Function 2, they can confirm measurements, compare placements, and inspect clearances before moving or ordering furniture.
+I built Function 2 for a friend who recently moved into a one-bedroom apartment. They want to arrange the furniture they already own and decide which new pieces to buy. Today, they picture where things might go, try them in the apartment, and return pieces that don’t fit. I want them to check a layout before spending money or moving heavy furniture.
 
-## What the 5324 release does
+## How it works
 
-The [5324 release](function2-5324.zip) uses three prepared inputs: the original plan, a matching dimensioned view, and geometry JSON in the same millimeter frame. The renter confirms the source measurements and geometry. Extracting a measured plan from a raw image belongs to Function 1 and is outside this release.
+Layout.ai has two functions. **Function 1 prepares the floor plan.** It turns a raw floor plan and measurement evidence into a dimensioned view and structured geometry. **Function 2 furnishes the prepared plan.** The 5324 class release covers Function 2 only. The renter brings a prepared set of files to the app.
 
-In live mode, one authorized DeepSeek request proposes layouts using the class sample prompt and furniture catalog. An independent geometry checker evaluates supported placements, including boundaries, overlap, and access. The workspace shows walking routes where the supplied evidence supports an 800 mm check. It labels missing or approximate evidence as unverified. The renter can compare room options, edit the working arrangement, save and reopen a project, and export a PDF of the checked source proposals. The saved project preserves edits.
+1. **Upload three files.** The original floor plan provides the visual reference. The matching dimensioned view shows the measurements. The geometry JSON gives the app room boundaries, openings, and other supplied geometry in millimeters. The renter confirms that all three describe the same space.
+2. **Generate and compare layouts.** In live mode, the renter authorizes one DeepSeek request to propose furniture placements using the class sample catalog. A separate geometry checker evaluates supported placements and shows where the supplied geometry supports an 800 mm walking route. The renter opens a room and compares layout options with the furniture already placed.
+3. **Edit and save the furnished plan.** The renter chooses an option, drags furniture to adjust the arrangement, and saves the room. The app rechecks the working layout and returns to the furnished overview. **Save project** downloads a JSON file that preserves the arrangement and edits so the renter can reopen it later. The optional checked PDF shows the checked source proposals as generated.
 
-## Claim and human review
+## How the workflow changes
 
-My hypothesis is that a renter can get to a usable arrangement with fewer clearance violations than with plain AI chat. The studio provides a consistent geometry check and rechecks the working layout after edits. The renter reviews the supplied geometry, authorizes each live request, and verifies on-site clearance before buying. The [test log](TEST_LOG.md) records a synthetic pilot with the earlier Studio. It does not establish a performance advantage on measured apartments.
+Before, my friend had to judge fit by eye and often found clearance problems after moving or buying furniture. With Function 2, they can compare two placements on the same measured plan, see which one leaves a usable route, and move a piece to see how the change affects that route. They can save the arrangement they want to try in the apartment.
 
-## Cost and first 50 users
+## Why use it instead of plain chat?
 
-The keyless synthetic install check costs $0 in provider fees. Live mode uses the grader’s or renter’s own server-side key and is billed for the authorized request. The class ZIP’s live cost per run is unmeasured. The plan is to record the provider’s token usage and actual charge for a representative measured packet. I would recruit the first renters through student housing and renter contacts, then use campus housing and renter groups to reach 50 people who can bring a measured plan.
+My hypothesis is that a renter can reach a usable arrangement with fewer clearance violations. Plain chat can suggest where furniture goes. Function 2 checks the proposed placement against the measured geometry and recalculates the walking route after edits. In the synthetic demo, one option leaves a clear route and another blocks it. The plain-chat comparison in TEST_LOG.md is an early pilot. The advantage on measured apartments still needs testing.
+
+## Where a person checks the AI
+
+The renter confirms the dimensions and doorway geometry before generation, authorizes the live request, and inspects the furnished plan after editing. Missing or approximate geometry is labeled unverified. The renter checks clearance in the apartment before buying.
+
+## Monthly cost for 50 users
+
+At four live generations per user per month, 50 users would make 200 requests. Using a planning assumption of $0.05 per request, that is **$10/month for AI**. The app runs on each user’s computer and the Product Page is on GitHub Pages, so the current setup has **$0/month in app-server hosting**. Users bring their own DeepSeek keys and pay the provider directly. The keyless demo incurs no API fees. I would replace the planning assumption with measured usage and charges from a representative live run.
+
+## How I’d reach the first 50 users
+
+I’d start with my friend and a few recent movers in my student network. I’d observe where they get stuck preparing the files or deciding which layout to use. Then I’d share the Product Page through campus housing and renter groups, focusing on people who already have a floor plan and an upcoming furniture purchase.
