@@ -8,16 +8,26 @@ It helps a renter decide where to put existing furniture and which new pieces fi
 
 ## Run Function 2 (5326) for grading
 
-[Download the 5326 grading archive](https://raw.githubusercontent.com/gen-ai-lab-f26/layout-ai-furniture-fit/main/RUN%20-%20function2-5324.zip), extract it, and open Terminal in the extracted `function2-5326` folder. Use Node.js 22.18 or later and npm. The download retains its original filename so existing submission links still work. It extracts to `function2-5326`.
+1. [Download the updated 5326 grading ZIP](https://raw.githubusercontent.com/gen-ai-lab-f26/layout-ai-furniture-fit/main/RUN%20-%20function2-5324.zip) and unzip it. The archive uses its original download filename and extracts to `function2-5326`. Use Node.js 22.18 or later with npm.
+2. Open Terminal. Type `cd` followed by a space, drag the extracted `function2-5326` folder into Terminal, and press Return. Run `ls package.json` to confirm the folder, then run `npm ci --ignore-scripts`.
+3. On macOS with zsh, run the following line by itself. Enter your own DeepSeek API key at the hidden prompt and press Return.
 
-```sh
-npm ci --ignore-scripts
-npm start
-```
+   ```zsh
+   read -rs 'deepseek_key?DeepSeek API key: '
+   ```
 
-Open [the local app](http://127.0.0.1:5326/). For a keyless install check, choose **Load synthetic sample**, **Prepare plan**, and **Generate with test transport** after checking the authorization box.
+4. Start the app in the **same Terminal tab**.
 
-For a live DeepSeek run, follow the server-side key setup in the archive’s `function2-5326/README.md`. Upload the original plan, matching dimensioned view, and matching millimeter geometry JSON. Confirm the coordinate frame, prepare the plan, and authorize **Generate with DeepSeek**. Use a measured packet cleared for sharing with the provider. Live requests can incur charges.
+   ```zsh
+   printf '\n'
+   LAYOUTAI_CLASS_DEEPSEEK_LIVE=1 LAYOUTAI_CLASS_DEEPSEEK_KEY="$deepseek_key" npm start
+   ```
+
+5. Leave Terminal running. When it prints the local address, open [the 5326 app](http://127.0.0.1:5326/) and look for **Live mode** in the footer. If port 5326 is busy, stop the other copy or add `LAYOUTAI_CLASS_PORT=5297` to the start command and open port 5297.
+6. On the **Furniture Layout Engine** screen, click **Upload** to reveal three fields. Add the **Original floor plan**, the **Dimensioned floor plan**, and the matching **Geometry JSON** in millimeters. Check **These three files describe the same plan and coordinate frame**, then select **Prepare plan**.
+7. Review the plan previews, check the authorization box, and select **Generate with DeepSeek**. Use a plan cleared for sharing with the provider. The live request sends the three inputs and the class prompt and catalog to DeepSeek and can incur a charge.
+
+For a keyless install check, start with `npm start`. Select **Load synthetic sample**, **Prepare plan**, then **Generate with test transport** after checking the authorization box.
 
 ## Download the real input cases
 
@@ -70,7 +80,7 @@ Compare the complete workflow with plain AI chat. Separately, compare the revise
 | [docs/ellery-demo.html](docs/ellery-demo.html) | Saved Ellery bedroom walkthrough using recorded layouts. |
 | [docs/_config.yml](docs/_config.yml) and [docs/_layouts/default.html](docs/_layouts/default.html) | GitHub Pages settings and the site layout. |
 | [AGENTS.md](AGENTS.md) | Repository conventions for coding assistants. |
-| [.env.example](.env.example) | Example environment configuration from the class template. For 5324 key setup, use the README inside the archive. |
+| [.env.example](.env.example) | Example environment configuration from the class template. Use the hidden Terminal key prompt in the 5326 instructions above. |
 | [.gitignore](.gitignore) | Excludes local dependencies, build outputs, and secrets from Git. |
 
 ### Earlier branches
