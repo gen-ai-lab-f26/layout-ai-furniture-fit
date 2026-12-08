@@ -1,61 +1,79 @@
-# Function 2 Evaluation Log
+# TEST_LOG.md — Layout.ai
 
-Status: engineering baseline verified. Course evaluation is planned.
+**Date:** December 8, 2026  
+**Project:** Check whether an apartment layout is usable before buying or moving furniture.  
+**Test status:** Engineering checks, a matched manual comparison, and a preliminary plain-chat comparison are documented. Three tester observations are documented. The project owner confirmed that T1 and T2 used the app without coaching. T3 received help restarting. The failure-and-retest evidence comes from a private follow-up build. A matched live comparison remains open.
 
-## Engineering verification · Dec 3, 2026
+## 1. Builds and what we tested
 
-- The frozen Function 2 baseline matched all 23 manifest checksums. The CLI example ran, all 19 regression tests passed, and the TypeScript check passed.
-- An isolated desk-access geometry experiment passed two synthetic tests and type-checking. The experimental ranking tie-break remains outside the planner.
-- The five course checks, plain-chat comparison, and outside renter tests are pending.
+- **Class build: Function 2 (5324).** Starts with a prepared plan and matching geometry. The class-safe synthetic browser run used two fixed proposals through an injected test transport, not a live DeepSeek call.
+- **Earlier comparison build: class studio, commit `c3f86f4`.** Fictional living room and hall. The baseline comparison below uses this build.
+- **Private follow-up: connected workflow v1 (5361 → 5362).** Starts with one raw upload and automatically hands off three verified artifacts. The end-to-end browser proof used a synthetic floor plan, saved extraction observations, and an injected furniture proposal. It did not use live DeepSeek or prove extraction accuracy on real uploads. This follow-up is not a claim about what is included in the class release.
 
-## Baselines
+## 2. Baseline comparison: plain AI chat
 
-| Baseline | Protocol | Record |
+**Task.** On the same fictional living room and hall, find an arrangement with a required **1500 × 900 mm loveseat**, an optional **1400 × 400 mm console**, and an **800 mm access route**. Judge outputs on actual dimensions, boundary fit, access, and whether the proposal is precise enough to check, rather than how good the explanation sounds.
+
+| | Plain AI chat | Layout.ai class studio |
 | --- | --- | --- |
-| Plain AI chat · course baseline | In a fresh chat, give the model the same measured plan, furniture sizes and orientations, required and optional pieces, and priorities. Ask for up to three arrangements with enough placement and orientation detail to check them. Allow clarifications under the same timing rules as the prototype. | Model and version, prompt, time from inputs to first usable arrangement, geometry violations, and whether the output was checkable. Record no usable result if geometric details are insufficient or none pass. |
-| Frozen Function 2 checkpoint · engineering baseline | Use the frozen offline checkpoint and record the revised build before scoring. Use the same internal plan, furniture, priorities, candidate or evaluation budget, and seed if applicable. Run both on a measured studio and a separate measured bedroom. Keep the bedroom out of tuning. | Versions, fixture IDs, budget, feasible counts, top option’s entry and furniture access, comfort and spare route width under a common scoring rubric, distinct placement families, runtime, and renter preference with versions hidden where practical. |
+| Setup | Fresh Gemini chat, Auto (exact model unrecorded). Gave the room/opening dimensions, access targets and furniture dimensions. | Same room and furniture brief in the studio; two injected candidates. |
+| Output | Three proposals with coordinates and orientations. All three passed the footprint check. | Two candidates; one checked and one rejected at the entry. |
+| Same-check result | None of the original rectangle outputs qualified as checked because this profile expected wall anchors. Converting the same coordinates to equivalent wall anchors, **without moving or rotating the furniture**, made all three pass the supported checks. | The app applied the checks before marking an option checked and offering a checked export. |
+| What we learned | Plain chat can produce usable ideas. It needed a format conversion before this app could check them. | The app's demonstrated advantage is repeatable validation and an editable result, not better layout taste or faster generation. |
 
-Use the same geometry criteria for every sufficiently specified result. A usable arrangement fits all required pieces within the room without collisions or blocked door swings or required routes. Use the project thresholds of 800 mm minimum and 900 mm preferred. Record confirmed, blocked, and unresolved route results separately. Log comfort separately from hard violations. Record renter confidence alongside time and clearance violations. Use the same timing cap for both user workflows, recording a timeout if neither produces a usable result before the cap. Label synthetic variants and keep identifying room or tester details out of the public log.
+**Fairness and limits.** The task, sizes and pass criteria were shared. The chat got a text description with an inward-opening door; the studio geometry had the same opening but no swing arc. The studio used fixed proposals, and comparable timing wasn’t recorded. This is a preliminary baseline, not a matched test of live models. For a fair timed follow-up, use the exact same prepared geometry and door evidence in both arms, ask for the same number of placements, apply the same checker without moving pieces, and record time to first checkable and first passing layout, extra turns, and manual conversion work. Set the same time limit before either run. Record `not checkable` separately from `fails fit`.
 
-## Five planned checks
+### Matched manual baseline on 5324 · Dec 8, 2026
 
-| # | Case | Input and success criteria | Status |
-| --- | --- | --- | --- |
-| 1 | Measured studio fit | Use a real measured studio with known obstacles and a short furniture list. Confirm that every displayed option fits the required pieces and clears the door swing and required routes. Compare time and violations against plain chat. | Planned |
-| 2 | Held-out measured bedroom | Use a separate bedroom excluded from tuning. Confirm the bed's headboard orientation and usable access to the desk. At equal search budget, compare whether the revised top option preserves access and which option a reviewer prefers. | Planned |
-| 3 | Tight entry and wardrobe access | Use a labeled variant with a wardrobe near the entry. Reject blocked door swings or required paths. Where two layouts pass, prefer the one with better entry and wardrobe access and state the tradeoff in the viewer. Compare current and revised rankings. | Planned |
-| 4 | Required vs. optional furniture | Use a labeled constrained case where a required bed fits but an optional desk would block a required route if included. Confirm the bed stays, the route remains usable, and the viewer explicitly reports the omitted desk. | Planned |
-| 5 | Adversarial overcrowding | Use a labeled measured-room variant whose required pieces cannot all fit, such as two beds with a combined footprint larger than the room. Confirm that the product reports no qualifying option within the search budget, retains the required status of all pieces, and explains what the renter could change. | Planned |
+**Task and inputs.** Find one usable furniture arrangement for the bundled synthetic living room and hallway. Both methods used the same millimeter geometry, door openings, access targets, required 1500 × 900 mm loveseat, optional 1400 × 400 mm console, and 800 mm access criterion. I placed pieces by hand from the dimensions, then scored that arrangement and both bundled studio proposals with the same checker from the 5324 source archive. I made no adjustments after scoring.
 
-## Outside testers
+| Method | What I tested | Observed result |
+| --- | --- | --- |
+| Manual placement | Loveseat flush against the west wall at a 2400 mm offset. Console flush against the south wall at a 3400 mm offset. Both pieces were included. | **1 of 1 passed** the supported fit and access checks. |
+| 5324 keyless sample | Two fixed proposals supplied by the bundled test transport. | **1 of 2 passed.** The rejected sofa exceeded a free wall span at the entry. |
 
-Recruit two or three people outside the project. Give each a prepared real room case and the same task, then let them use the viewer without coaching. Observe whether they can confirm the inputs, choose a layout or explain why none works, and identify a tradeoff. Record tester role or alias, date, task, time, outcome, and where they got stuck.
+Both methods produced a usable arrangement in this synthetic case. The studio demonstrated automatic rejection of an entry-side placement. The run did not measure time, compare like-sized proposal sets, or exercise live DeepSeek generation, so the counts do not establish a quality or speed advantage.
 
-## Failure and retest
+## 3. Structured checks
 
-After testing, record one observed failure, which input and workflow exposed it, what changed, and the result of rerunning the case. Record any limits that remain.
+| ID / build | Input and expected behavior | Observed result |
+| --- | --- | --- |
+| C1 / 5324 | Supply the original plan, dimensioned view and geometry in one frame. The app should show both plan views and accept the packet. | **Pass.** Synthetic sample populated all three inputs and opened the prepared plan. |
+| C2 / class studio | Place the required loveseat and optional console inside the room without blocking access. | **Pass.** One arrangement was accepted and the checked PDF was available. |
+| C3 / class studio | Move a console across the usable boundary. The checker should reject it, not clip it visually and count it as fit. | **Pass.** Candidate rejected as `outside_usable_floor`. |
+| C4 / class studio | Omit the optional console; keep the required loveseat. | **Pass.** Checker accepted the layout. This does not prove the UI explains omissions or that a model will consistently prioritize required items. |
+| C5 / 5324 **(adversarial)** | Give the app an entry-side furniture placement that blocks access. It should not be marked checked. | **Pass.** The clear option showed an 800 mm route; the blocked option showed no 800 mm route to either modeled target and was not a checked export. |
+| C6 / 5324 | Choose a passing room option, save it, then resume. | **Pass.** The room editor opened with furniture and route visible; save returned to Overview, and Resume last result restored the arrangement. |
+| C7 / connected v1 | Upload one synthetic PDF, then accept the test proposal, move the sofa 20 mm, save and reopen in a fresh browser session. | **Pass offline.** One upload, one exact server-side Prepare, one checked injected layout, and the edit persisted. Zero real provider calls. |
+| C8 / connected v1 **(adversarial)** | Upload a low-evidence plan with no defensible scale or entry, then reload. There should be no handoff or repeated submission. | **Pass.** The page stayed in Review, offered no Function 2 handoff, and reload did not repeat the upload. A separate two-page PDF was also rejected before extraction. |
+| C9 / 5324 | Place the console so its footprint crosses the usable room boundary. | **Pass.** The 5324 checker returned `outside_usable_floor` and exposed zero checked layouts. |
+| C10 / 5324 | Remove the optional console from the passing proposal while keeping the required loveseat. | **Pass.** The 5324 checker accepted one layout. Omission messaging was outside this check. |
 
-## Demo case
+## 4. Real failure, fix and retest in a private follow-up
 
-The [Ellery bedroom replay](https://gen-ai-lab-f26.github.io/layout-ai-furniture-fit/ellery-demo.html) shows saved results from a previously used case. Use a separate measured room for held-out evaluation. DeepSeek is a separate experiment from this deterministic comparison.
+- **Observed failure (real plan, private 5326):** A model-extracted bedroom wall was labeled as facing out of the room. The preview still drew an unchecked proposal. A bed assigned to the bedroom appeared on the living-room side of the wall. The saved packet and project let us reproduce it without paying for another run.
+- **Cause:** The geometry checker correctly rejected the wall face, but the older preview fallback still allowed unchecked geometry to look like a furnishable plan. This was not simply a wrong bedroom label.
+- **Fix (isolated successor builds):** Separate review-only previews from checked plans. Preflight now withholds generation when the geometry is not exact; the extraction instructions also define a wall face as pointing **into** its own room. The connected workflow rechecks the exact three artifacts before transfer.
+- **Retest:** The original saved bad packet reproduced the boundary error. The strict version kept it unverified and blocked generation without a provider call. The valid synthetic packet still passed and reached the editor. This confirms the display/gating fix; it does **not** mean a fresh live extraction of that real plan now succeeds. No change to the public class release is implied by this separate private follow-up.
 
-### Function 2 Studio offline engineering check (Dec 6, 2026)
+## 5. Outside testers: record and what remains
 
-A clean export of the review branch installed from the lockfile and passed all nine automated workspace tests. These cover the injected provider response, route finding, checked edits, invalid moves, and reopening a saved project. In the browser, the synthetic sample filled all three inputs and submitted through the upload form. The unverified results showed an entry-blocking proposal with no 800 mm route. The checked results listed only the passing layout and exposed its PDF download. The run made zero live provider calls. This was an engineering check using a synthetic plan.
+Existing project notes contain **grouped feedback**: slow generation, furniture outside the room or across paths, and difficulty saving or retrieving a receipt after an interruption. Those notes do not identify which person did each task or confirm that they used the app without coaching. They are useful leads, but they do not yet count as two or three individual sessions. Three individually reported observations are recorded below. The project owner confirmed that T1 and T2 used the app without coaching. Coaching status for T3 before the stall remains unconfirmed, and the project owner helped T3 restart afterward. Automated browser runs and author testing do not count as outside testers.
 
+**Protocol for future sessions.** Give each outside tester this task: “Using this prepared plan, decide whether the seating fits without blocking the entry. Choose one layout, make one edit, and save it. Reopen your saved work. Tell me which layout you chose and why.” Give only the starting link, input files or sample name, and task. Do not demonstrate the controls. Capture any help separately rather than recording a coached completion as uncoached.
 
-## Dec 7, 2026 · Synthetic comparison and structured checks
+| Tester alias | Date / build | Uncoached? | Finished choosing, editing, saving and reopening? | Time / observed friction / comment |
+| --- | --- | --- | --- | --- |
+| T1 | Dec 6, 2026 / demo (build unrecorded) | Yes, confirmed by the project owner | Not recorded | While the app was generating, T1 wasn't sure where to go next. The screen didn't appear to progress, so T1 thought the app was stuck. Elapsed time wasn't recorded. |
+| T2 | Dec 7, 2026 / complete Function 2 workflow (build number unrecorded) | Yes, confirmed by the project owner | Saved and reopened; could not complete the furniture edit. | Furniture would not drag during the workflow. Saving and reopening did not restore drag. Elapsed time wasn't recorded. |
+| T3 | Dec 7, 2026 / complete Function 2 workflow (build number unrecorded) | Before stall: not confirmed. Restart: assisted. | Stopped at step 2; could not quit; restarted with help. No receipt was recovered from the original run. | The run appeared stuck, and T3 could not exit from the UI. The project owner helped restart. Error cause and elapsed time were not established. |
 
-**Case and method.** Used the class studio at c3f86f4 and its fictional living room and hall. The studio used injected candidates with zero provider calls. In a fresh Gemini chat (Auto, exact model unspecified), I described the same room and opening dimensions, access targets, 800 mm route, required 1500 × 900 mm loveseat, and optional 1400 × 400 mm console. The chat received a text summary and an inward-opening door description. The synthetic JSON supplies the opening but no swing arc. This is a useful pilot with a geometry-input difference, rather than a matched measured-apartment run. I did not record reliable comparable timings.
+**Follow-up for T1:** The project owner suspects a long generation time contributed, but we did not time the run and have not established the cause. Test two things separately: measure actual runtime, and check whether a tester can tell that processing is still active without coaching. A visible timer and stage label may help even before generation gets faster.
 
-**Plain-chat result.** Gemini proposed three arrangements with complete coordinates and orientations. All three passed the checker’s footprint geometry stage. As rectangles, all three were withheld from checked results because the living-room profile requires wall anchors. I converted the rectangles to equivalent wall anchors without moving or rotating any piece, then reran the check. All three passed the supported checks. The studio mock supplied two candidates, one accepted and one rejected at the entry. The studio enforced checks before export. This run does not establish that its layouts were better or faster than plain chat.
+**Follow-up for T2:** The project owner suspected the engine was stuck; the cause has not been confirmed. Reproduce with the same plan and build, check whether the item can be selected and moved, and retest the same action before and after save/reopen. Record a failure separately from a move the app intentionally rejects.
 
-| Synthetic check | Observed result |
-| --- | --- |
-| Basic fit | Accepted one layout with the required loveseat and optional console. The browser showed the passing option and its checked PDF. |
-| Room boundary | A console crossing the usable room boundary was rejected with outside_usable_floor. |
-| Tight entry | The entry-side sofa was rejected because its placement exceeded a free wall span. In the browser run it also lacked an 800 mm route to both modeled access targets. |
-| Optional furniture | A candidate with the loveseat and no console was accepted. This checks that the console can be absent. It leaves omission messaging and the planned bed/desk case open. |
-| Adversarial extra sofa | A candidate with two overlapping sofas was rejected at the class catalog’s one-sofa count limit. The rejection does not isolate the overlap rule or prove that every possible placement fails. |
+**Follow-up for T3:** After the stall and missing diagnostic, the project owner added a **Download run receipt** control available on the failure screen. A separate screenshot confirms the control appeared on the failure screen. Receipt download and recovery after an interruption still need a retest. The original stall and missing receipt remain unresolved. Next retest: simulate a stalled/failed run, download the current receipt without restarting, confirm it records the stage and outcome, and test whether there is a usable way to leave the screen.
 
-**What remains open.** The measured studio and held-out bedroom checks, equal-budget ranking comparison, and original furniture-specific variants are still pending. No uncoached outside tester notes or product failure with a documented code fix and retest were available for this entry. The wall-anchor rerun documents a format limitation and a normalization check, not a software fix.
+## 6. Evidence and limits
+
+This log draws on the class studio's Dec 7 baseline/check notes, the 5324 release verification, the saved failure replay and follow-up report, and the connected v1 browser test receipt. No personal tester names, private floor plans, API keys, or account records are included. The results support checked fit and editing on the tested cases. They do not establish general room extraction accuracy, live provider reliability, or independent usability until the remaining tests are done.
