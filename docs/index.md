@@ -2,11 +2,11 @@
 
 Layout.ai helps renters decide where their existing furniture goes and what to buy before ordering or moving heavy pieces. It uses a measured plan to check whether proposed layouts fit and keep the entry clear.
 
-
 ## Slides and backup video
 
 - [Presentation slides](https://docs.google.com/presentation/d/15PYIVckmV8uUDbTDML6-FdunDm27dftsLSPKSsuQRrA/edit?usp=sharing)
 - [Backup demo video (84.7 seconds)](https://drive.google.com/file/d/1rJ2iq5Ht8dcPrewRRQlGU9lLo4zhh8qE/view?usp=sharing)
+
 ![Function 2 furnished-plan overview with two editable rooms and an unverified walking path](function2-synthetic-overview.png)
 
 *Function 2 (5326) furnished-plan overview. The saved proposal has two editable rooms. Fit and walking paths are labeled unverified for this run.*
