@@ -6,7 +6,7 @@ I built Function 2 for a friend who recently moved into a one-bedroom apartment.
 
 ## How it works
 
-Layout.ai has two functions. **Function 1 prepares the floor plan.** It turns a raw floor plan and measurement evidence into a dimensioned view and structured geometry. **Function 2 furnishes the prepared plan.** The 5324 class release covers Function 2 only. The renter brings a prepared set of files to the app - in the finished product the renter would only need to supply one raw floorplan image ideally obtained from Leasing or Streateasy.
+Layout.ai has two functions. **Function 1 prepares the floor plan.** It turns a raw floor plan and measurement evidence into a dimensioned view and structured geometry. **Function 2 furnishes the prepared plan.** The submitted [5326 class release](RUN%20-%20function2-5324.zip) covers Function 2 only. The renter brings a prepared set of three matching files. A future workflow would let the renter begin with one raw plan from a leasing office or listing.
 
 1. **Upload three files.** The original floor plan provides the visual reference. The matching dimensioned view shows the measurements. The geometry JSON gives the app room boundaries, openings, and other supplied geometry in millimeters. The renter confirms that all three describe the same space.
 2. **Generate and compare layouts.** In live mode, the renter authorizes one DeepSeek request to propose furniture placements using the class sample catalog. A separate geometry checker evaluates supported placements and shows where the supplied geometry supports an 800 mm walking route. The renter opens a room and compares layout options with the furniture already placed.
